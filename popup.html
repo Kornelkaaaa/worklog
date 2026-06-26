@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tally</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===================== Brand bar ===================== -->
+    <header class="brandbar">
+      <span class="brand-logo" aria-hidden="true">
+        <span class="logo-bars"><i></i><i></i><i></i></span>
+      </span>
+      <div class="brand-text">
+        <div class="brand-title">Tally</div>
+        <div class="brand-sub">Your work, on the record.</div>
+      </div>
+      <span class="badge-local"><span class="dot-green"></span>Local</span>
+    </header>
+
+    <!-- ===================== Tabs ===================== -->
+    <div class="tabs">
+      <div class="tablist" role="tablist" aria-label="Sections">
+        <button id="tab-log" class="tab is-on" role="tab" aria-selected="true" aria-controls="panel-log">Log</button>
+        <button id="tab-entries" class="tab" role="tab" aria-selected="false" aria-controls="panel-entries">
+          Entries <span class="tab-count" id="tab-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================== LOG panel ===================== -->
+    <section id="panel-log" class="panel is-on" role="tabpanel" aria-labelledby="tab-log">
+      <div class="scroll" id="log-scroll">
+        <form id="entry-form" novalidate>
+
+          <label class="field">
+            <span class="flabel">Date</span>
+            <input type="date" id="f-date" name="date" class="tinput" required>
+          </label>
+
+          <label class="field">
+            <span class="flabel">Task or project</span>
+            <input type="text" id="f-project" name="project" class="tinput" placeholder="What were you working on?" required>
+          </label>
+
+          <label class="field">
+            <span class="flabel">My contribution</span>
+            <textarea id="f-contribution" name="contribution" class="tarea" placeholder="What did you actually do or move forward?" required></textarea>
+          </label>
+
+          <label class="field">
+            <span class="flabel">Stakeholders</span>
+            <input type="text" id="f-stakeholders" name="stakeholders" class="tinput" placeholder="Who was involved or benefited?">
+          </label>
+
+          <div class="field">
+            <span class="flabel" id="goal-label">Company goal</span>
+            <div class="goals" role="group" aria-labelledby="goal-label" id="goal-chips"></div>
+          </div>
+
+          <label class="field">
+            <span class="flabel">Notes</span>
+            <textarea id="f-notes" name="notes" class="tarea tarea-sm" placeholder="Feedback, results, data to remember…"></textarea>
+          </label>
+
+          <!-- collapsed prompt -->
+          <button type="button" class="add-toggle" id="add-open" aria-expanded="false" aria-controls="add-box">
+            <span class="add-lead"><span class="add-plus" aria-hidden="true">+</span> Add praise, skills, or training</span>
+            <span class="add-hint">Only when something special happened</span>
+          </button>
+
+          <!-- expanded extras -->
+          <div class="add-box" id="add-box" hidden>
+            <div class="add-head">
+              <span class="add-head-label">When something special happened</span>
+              <button type="button" class="add-hide" id="add-close">Hide</button>
+            </div>
+
+            <label class="field">
+              <span class="flabel">Skills used or grew</span>
+              <input type="text" id="f-skills" name="skills" class="tinput" placeholder="e.g. SQL, stakeholder comms">
+            </label>
+
+            <div class="field">
+              <span class="flabel">Praise</span>
+              <input type="text" id="f-praiseWho" name="praiseWho" class="tinput" placeholder="Who said it?">
+              <textarea id="f-praiseQuote" name="praiseQuote" class="tarea tarea-sm" placeholder="Their exact words…"></textarea>
+            </div>
+
+            <label class="field">
+              <span class="flabel">Training or learning</span>
+              <input type="text" id="f-training" name="training" class="tinput" placeholder="Course, certification, or learning done">
+            </label>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="footer">
+        <button type="submit" form="entry-form" class="btn-save" id="save-btn" disabled>Save entry</button>
+        <span class="save-hint" id="save-hint">Project + contribution</span>
+      </div>
+    </section>
+
+    <!-- ===================== ENTRIES panel ===================== -->
+    <section id="panel-entries" class="panel" role="tabpanel" aria-labelledby="tab-entries" hidden>
+      <div class="entries-toolbar">
+        <div class="toolbar-top">
+          <div class="searchbar">
+            <span class="search-ic" aria-hidden="true"><span></span></span>
+            <input type="search" id="search" class="search-input" aria-label="Search entries" placeholder="Search your record…">
+          </div>
+          <button type="button" class="btn-export" id="export-md" disabled>
+            <span class="export-ic" aria-hidden="true"><i></i><b></b></span>Export
+          </button>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter entries" id="filter-chips"></div>
+
+        <div class="result-row">
+          <span class="result-summary" id="result-summary">No entries yet</span>
+          <span class="micro-actions">
+            <button type="button" class="micro-btn" id="export-json">JSON</button>
+            <button type="button" class="micro-btn" id="import-json">Import</button>
+            <input type="file" id="import-file" accept="application/json,.json" hidden>
+          </span>
+        </div>
+      </div>
+
+      <div class="scroll cards" id="cards"></div>
+    </section>
+
+    <!-- ===================== Toast ===================== -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span class="toast-dot"></span><span id="toast-text"></span>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
