@@ -37,7 +37,7 @@ const persist = (entries) =>
 /* ---------- state ---------- */
 let entries = [];
 let tab = "log";
-let expanded = false;
+let extras = { praise: false, skills: false, training: false };
 let filter = "all";
 let search = "";
 let form = blankForm();
@@ -68,9 +68,22 @@ const panelEntries = $("#panel-entries");
 
 const formEl = $("#entry-form");
 const goalChips = $("#goal-chips");
-const addOpen = $("#add-open");
-const addClose = $("#add-close");
-const addBox = $("#add-box");
+const addBtns = {
+  praise: $("#add-praise"),
+  skills: $("#add-skills"),
+  training: $("#add-training"),
+};
+const addBoxes = {
+  praise: $("#box-praise"),
+  skills: $("#box-skills"),
+  training: $("#box-training"),
+};
+const addRowField = $(".add-field");
+const emptyHints = {
+  praise: $("#empty-praise"),
+  skills: $("#empty-skills"),
+  training: $("#empty-training"),
+};
 const saveBtn = $("#save-btn");
 const saveHint = $("#save-hint");
 const logScroll = $("#log-scroll");
@@ -118,7 +131,16 @@ FIELDS.forEach((k) => {
   node.addEventListener("input", (e) => {
     form[k] = e.target.value;
     refreshSave();
+    refreshEmptyHints();
   });
+});
+
+// "fill it out" hints on the required fields, shown once you leave them empty
+["project", "contribution"].forEach((k) => {
+  const node = document.getElementById("f-" + k);
+  const hint = document.getElementById("req-" + k);
+  node.addEventListener("blur", () => { hint.hidden = !!form[k].trim(); });
+  node.addEventListener("input", () => { if (form[k].trim()) hint.hidden = true; });
 });
 
 // goal chips
@@ -144,15 +166,39 @@ function renderGoalChips() {
   });
 }
 
-// disclosure
-function setExpanded(v) {
-  expanded = v;
-  addBox.hidden = !v;
-  addOpen.hidden = v;
-  addOpen.setAttribute("aria-expanded", String(v));
+// per-section disclosure (Praise / Skills / Training buttons)
+const sectionFilled = {
+  praise: () => !!(form.praiseWho.trim() || form.praiseQuote.trim()),
+  skills: () => !!form.skills.trim(),
+  training: () => !!form.training.trim(),
+};
+function refreshEmptyHints() {
+  Object.keys(emptyHints).forEach((k) => {
+    emptyHints[k].hidden = !extras[k] || sectionFilled[k]();
+  });
 }
-addOpen.addEventListener("click", () => setExpanded(true));
-addClose.addEventListener("click", () => setExpanded(false));
+function setSection(key, open) {
+  extras[key] = open;
+  addBoxes[key].hidden = !open;
+  addBtns[key].hidden = open;
+  addBtns[key].setAttribute("aria-expanded", String(open));
+  // hide the whole row (and its label) when every section is open
+  addRowField.hidden = extras.praise && extras.skills && extras.training;
+  refreshEmptyHints();
+}
+function closeAllSections() {
+  Object.keys(extras).forEach((k) => setSection(k, false));
+}
+Object.keys(addBtns).forEach((k) => {
+  addBtns[k].addEventListener("click", () => {
+    setSection(k, true);
+    const firstInput = addBoxes[k].querySelector("input, textarea");
+    if (firstInput) firstInput.focus();
+  });
+});
+document.querySelectorAll(".add-hide").forEach((btn) => {
+  btn.addEventListener("click", () => setSection(btn.dataset.close, false));
+});
 
 // save enable/disable
 function canSave() {
@@ -182,11 +228,10 @@ async function saveEntry() {
   entries = [entry, ...entries];
   await persist(entries);
   form = blankForm();
-  expanded = false;
   filter = "all";
   search = "";
   syncFormInputs();
-  setExpanded(false);
+  closeAllSections();
   refreshSave();
   setTab("entries");
   flash("Logged — nice work");
@@ -200,6 +245,7 @@ function syncFormInputs() {
   });
   renderGoalChips();
   if (searchInput) searchInput.value = search;
+  document.querySelectorAll(".req-hint").forEach((h) => { h.hidden = true; });
 }
 
 /* =========================================================

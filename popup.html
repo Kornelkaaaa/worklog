@@ -44,11 +44,13 @@
           <label class="field">
             <span class="flabel">Task or project</span>
             <input type="text" id="f-project" name="project" class="tinput" placeholder="What were you working on?" required>
+            <span class="req-hint" id="req-project" hidden>Fill it out — this one's required</span>
           </label>
 
           <label class="field">
             <span class="flabel">My contribution</span>
             <textarea id="f-contribution" name="contribution" class="tarea" placeholder="What did you actually do or move forward?" required></textarea>
+            <span class="req-hint" id="req-contribution" hidden>Fill it out — this one's required</span>
           </label>
 
           <label class="field">
@@ -66,30 +68,53 @@
             <textarea id="f-notes" name="notes" class="tarea tarea-sm" placeholder="Feedback, results, data to remember…"></textarea>
           </label>
 
-          <!-- collapsed prompt -->
-          <button type="button" class="add-toggle" id="add-open" aria-expanded="false" aria-controls="add-box">
-            <span class="add-lead"><span class="add-plus" aria-hidden="true">+</span> Add praise, skills, or training</span>
-            <span class="add-hint">Only when something special happened</span>
-          </button>
-
-          <!-- expanded extras -->
-          <div class="add-box" id="add-box" hidden>
-            <div class="add-head">
-              <span class="add-head-label">When something special happened</span>
-              <button type="button" class="add-hide" id="add-close">Hide</button>
+          <!-- extras: one button per section -->
+          <div class="field add-field">
+            <span class="flabel">When something special happened</span>
+            <div class="add-row" id="add-row">
+              <button type="button" class="add-btn" id="add-praise" aria-expanded="false" aria-controls="box-praise">
+                <span class="add-plus" aria-hidden="true">+</span> Praise
+              </button>
+              <button type="button" class="add-btn" id="add-skills" aria-expanded="false" aria-controls="box-skills">
+                <span class="add-plus" aria-hidden="true">+</span> Skills
+              </button>
+              <button type="button" class="add-btn" id="add-training" aria-expanded="false" aria-controls="box-training">
+                <span class="add-plus" aria-hidden="true">+</span> Training
+              </button>
             </div>
+          </div>
 
-            <label class="field">
-              <span class="flabel">Skills used or grew</span>
-              <input type="text" id="f-skills" name="skills" class="tinput" placeholder="e.g. SQL, stakeholder comms">
-            </label>
-
+          <div class="add-box" id="box-praise" hidden>
+            <div class="add-head">
+              <span class="add-head-label">Praise</span>
+              <span class="add-empty" id="empty-praise" hidden>Fill it out or hide</span>
+              <button type="button" class="add-hide" data-close="praise">Hide</button>
+            </div>
             <div class="field">
               <span class="flabel">Praise</span>
               <input type="text" id="f-praiseWho" name="praiseWho" class="tinput" placeholder="Who said it?">
               <textarea id="f-praiseQuote" name="praiseQuote" class="tarea tarea-sm" placeholder="Their exact words…"></textarea>
             </div>
+          </div>
 
+          <div class="add-box" id="box-skills" hidden>
+            <div class="add-head">
+              <span class="add-head-label">Skills</span>
+              <span class="add-empty" id="empty-skills" hidden>Fill it out or hide</span>
+              <button type="button" class="add-hide" data-close="skills">Hide</button>
+            </div>
+            <label class="field">
+              <span class="flabel">Skills used or grew</span>
+              <input type="text" id="f-skills" name="skills" class="tinput" placeholder="e.g. SQL, stakeholder comms">
+            </label>
+          </div>
+
+          <div class="add-box" id="box-training" hidden>
+            <div class="add-head">
+              <span class="add-head-label">Training</span>
+              <span class="add-empty" id="empty-training" hidden>Fill it out or hide</span>
+              <button type="button" class="add-hide" data-close="training">Hide</button>
+            </div>
             <label class="field">
               <span class="flabel">Training or learning</span>
               <input type="text" id="f-training" name="training" class="tinput" placeholder="Course, certification, or learning done">
